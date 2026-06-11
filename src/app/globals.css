@@ -4,12 +4,88 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ---- Pretendard (self-hosted, matches kdnavien.co.kr) ---- */
+@font-face {
+  font-family: Pretendard;
+  font-weight: 900;
+  font-display: swap;
+  src: local("Pretendard Black"),
+    url("/fonts/Pretendard/web/static/woff2/Pretendard-Black.woff2") format("woff2");
+}
+@font-face {
+  font-family: Pretendard;
+  font-weight: 800;
+  font-display: swap;
+  src: local("Pretendard ExtraBold"),
+    url("/fonts/Pretendard/web/static/woff2/Pretendard-ExtraBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: Pretendard;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Pretendard Bold"),
+    url("/fonts/Pretendard/web/static/woff2/Pretendard-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: Pretendard;
+  font-weight: 600;
+  font-display: swap;
+  src: local("Pretendard SemiBold"),
+    url("/fonts/Pretendard/web/static/woff2/Pretendard-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: Pretendard;
+  font-weight: 500;
+  font-display: swap;
+  src: local("Pretendard Medium"),
+    url("/fonts/Pretendard/web/static/woff2/Pretendard-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: Pretendard;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Pretendard Regular"),
+    url("/fonts/Pretendard/web/static/woff2/Pretendard-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: Pretendard;
+  font-weight: 300;
+  font-display: swap;
+  src: local("Pretendard Light"),
+    url("/fonts/Pretendard/web/static/woff2/Pretendard-Light.woff2") format("woff2");
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Dotum", "돋움", sans-serif;
+  --font-mono: ui-monospace, monospace;
   --font-heading: var(--font-sans);
+
+  /* Brand palette — kdnavien.co.kr */
+  --color-nv-700: var(--nv-700);
+  --color-nv-600: var(--nv-600);
+  --color-nv-500: var(--nv-500);
+  --color-nv-50: var(--nv-50);
+  --color-or-500: var(--or-500);
+  --color-or-50: var(--or-50);
+  --color-gr-900: var(--gr-900);
+  --color-gr-800: var(--gr-800);
+  --color-gr-700: var(--gr-700);
+  --color-gr-500: var(--gr-500);
+  --color-gr-300: var(--gr-300);
+  --color-gr-200: var(--gr-200);
+  --color-gr-100: var(--gr-100);
+  --color-gr-50: var(--gr-50);
+  --color-bg-light-01: var(--bg-light-01);
+  --color-bg-light-02: var(--bg-light-02);
+  --color-bg-light-03: var(--bg-light-03);
+  --color-bg-light-04: var(--bg-light-04);
+  --color-bg-light-05: var(--bg-light-05);
+  --color-bg-deep-01: var(--bg-deep-01);
+  --color-bg-deep-02: var(--bg-deep-02);
+
+  /* shadcn token mappings */
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,82 +125,146 @@
 }
 
 :root {
+  /* Brand palette — pulled verbatim from kdnavien.co.kr */
+  --nv-700: #3e74ff; /* navy 700 (brand primary) */
+  --nv-600: #1444a0;
+  --nv-500: #6a95ff;
+  --nv-50: #eaf0fc;
+  --or-500: #ff730f; /* orange 500 (accent) */
+  --or-50: #ffeadb;
+  --gr-900: #1a1a1a;
+  --gr-800: #333333;
+  --gr-700: #4d4d4d;
+  --gr-500: #808080;
+  --gr-300: #b3b3b3;
+  --gr-200: #cccccc;
+  --gr-100: #e6e6e6;
+  --gr-50: #f7f7f7;
+  --bg-light-01: #f3f8ff;
+  --bg-light-02: #fff7f2;
+  --bg-light-03: #fbf6ed;
+  --bg-light-04: #e6f5f3;
+  --bg-light-05: #ebe7e5;
+  --bg-deep-01: #ecdfc8;
+  --bg-deep-02: #329689;
+  --bg-dim: rgba(0, 0, 0, 0.4);
+
+  /* Typography scale — desktop */
+  --font-2xs: 14px;
+  --font-xs: 15px;
+  --font-sm: 17px;
+  --font-md: 18px;
+  --font-lg: 20px;
+  --font-xl: 24px;
+  --font-2xl: 30px;
+  --font-3xl: 34px;
+  --font-4xl: 40px;
+  --font-5xl: 68px;
+  --font-6xl: 72px;
+  --lh-normal: 1.4;
+  --lh-xs: 1.33;
+  --lh-sm: 1.5;
+  --lh-md: 1.55555;
+
+  /* Layout tokens — desktop */
+  --header-height-pc: 128px;
+  --header-height-mobile: 72px;
+  --spacing-x: clamp(20px, calc(20px + (100vw - 1240px) * 0.1363636364), 80px);
+  --spacing-y-lg: 160px;
+  --spacing-y-md: 80px;
+  --spacing-y-sm: 64px;
+  --spacing-y-xs: 40px;
+
+  /* shadcn baseline (kept for primitives) */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --primary: var(--nv-700);
+  --primary-foreground: #ffffff;
+  --secondary: var(--or-500);
+  --secondary-foreground: #ffffff;
+  --muted: var(--gr-50);
+  --muted-foreground: var(--gr-700);
+  --accent: var(--bg-light-01);
+  --accent-foreground: var(--gr-900);
+  --destructive: #ff0000;
+  --border: var(--gr-100);
+  --input: var(--gr-100);
+  --ring: var(--nv-500);
+  --chart-1: var(--nv-700);
+  --chart-2: var(--or-500);
+  --chart-3: var(--bg-deep-02);
+  --chart-4: var(--gr-700);
+  --chart-5: var(--gr-300);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-primary: var(--nv-700);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--gr-50);
+  --sidebar-accent-foreground: var(--gr-900);
+  --sidebar-border: var(--gr-100);
+  --sidebar-ring: var(--nv-500);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Mobile tokens — match kdnavien's mobile overrides */
+@media (max-width: 768px) {
+  :root {
+    --font-2xs: 13px;
+    --font-xs: 14px;
+    --font-sm: 15px;
+    --font-md: 16px;
+    --font-lg: 18px;
+    --font-xl: 20px;
+    --font-2xl: 22px;
+    --font-3xl: 24px;
+    --font-4xl: 28px;
+    --font-5xl: 40px;
+    --font-6xl: 42px;
+    --lh-sm: 1.4;
+    --lh-md: 1.5;
+    --lh-lg: 1.55555;
+    --spacing-x: 20px;
+    --spacing-y-lg: 80px;
+    --spacing-y-md: 48px;
+    --spacing-y-sm: 40px;
+    --spacing-y-xs: 32px;
+  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    word-break: keep-all;
   }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+  /* hide scrollbar on the body container (matches kdnavien) */
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---- Utility classes used throughout the clone ---- */
+.container-x {
+  padding-left: var(--spacing-x);
+  padding-right: var(--spacing-x);
+}
+.section-y {
+  padding-top: var(--spacing-y-lg);
+  padding-bottom: var(--spacing-y-lg);
+}
+
+/* Korean wordbreak normalization */
+html[lang="ko"] body,
+html[lang="en"] body {
+  word-break: keep-all;
 }
