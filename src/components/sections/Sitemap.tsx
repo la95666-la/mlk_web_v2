@@ -44,7 +44,7 @@ const columns: SitemapColumn[] = [
   {
     title: "成功案例",
     href: "/cases",
-    desc: "18,000+ 家酒店、70 万+ 间客房的实战案例",
+    desc: "20,000+ 家酒店、80 万+ 间客房的实战案例",
   },
   {
     title: "新闻资讯",

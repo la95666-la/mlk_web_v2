@@ -6,7 +6,7 @@ import { NewsCardList, ServiceGuideStrip } from "@/components/page/blocks";
 
 export const metadata: Metadata = {
   title: "成功案例 · 米林客 Millink",
-  description: "服务全国 18,000+ 家酒店、70 万+ 间客房的米林客成功案例。",
+  description: "服务全国 20,000+ 家酒店、80 万+ 间客房的米林客成功案例。",
 };
 
 const cases = [

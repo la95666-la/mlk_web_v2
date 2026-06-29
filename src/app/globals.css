@@ -4,7 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ---- Pretendard (self-hosted, matches kdnavien.co.kr) ---- */
+/* ---- Noto Sans SC (self-hosted, SIL OFL 1.1, primary Chinese font) ---- */
+@import "./fonts-noto-sans-sc.css";
+
+/* ---- Pretendard (self-hosted, primary Latin / digit font) ---- */
 @font-face {
   font-family: Pretendard;
   font-weight: 900;
@@ -58,7 +61,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Dotum", "돋움", sans-serif;
+  /* Pretendard for Latin / digit glyphs, Noto Sans SC for Chinese, then
+     OFL / system fonts for fallback. No Microsoft YaHei or other proprietary
+     fonts in the stack. */
+  --font-sans: "Pretendard", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+               "Source Han Sans SC", "HarmonyOS Sans SC", "MiSans", sans-serif;
   --font-mono: ui-monospace, monospace;
   --font-heading: var(--font-sans);
 

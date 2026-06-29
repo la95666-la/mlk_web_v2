@@ -12,7 +12,7 @@ import { KnAnchor } from "@/components/page/KnAnchor";
 export const metadata: Metadata = {
   title: "关于米林客 · 米林客 Millink",
   description:
-    "深圳米林客智能科技有限公司——立足智慧酒店与智能家居的高新技术企业，已服务全国 18,000+ 酒店、70 万+ 客房。",
+    "深圳米林客智能科技有限公司——立足智慧酒店与智能家居的高新技术企业，已服务全国 20,000+ 酒店、80 万+ 客房。",
 };
 
 const chapters = [
@@ -73,7 +73,7 @@ export default function AboutPage() {
             一站式供应链平台。
           </>
         }
-        subDesc="深耕智慧酒店十一年，服务全国 18,000+ 家酒店、70 万+ 间客房。"
+        subDesc="深耕智慧酒店十一年，服务全国 20,000+ 家酒店、80 万+ 间客房。"
         gradient="linear-gradient(120deg,#0b1b3d 0%,#142a5e 55%,#1a3473 100%)"
       />
 
@@ -134,8 +134,8 @@ export default function AboutPage() {
         <FullSection tone="deep">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6">
             {[
-              { v: "18,000+", l: "服务酒店" },
-              { v: "70 万+", l: "覆盖客房" },
+              { v: "20,000+", l: "服务酒店" },
+              { v: "80 万+", l: "覆盖客房" },
               { v: "20+", l: "分公司与办事处" },
               { v: "11 年", l: "深耕智慧酒店" },
             ].map((s) => (

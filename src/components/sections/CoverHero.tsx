@@ -70,7 +70,7 @@ export function CoverHero() {
             <br />
             携手长虹、TCL、同程、美团、惠达、晚安、心之约等战略伙伴，
             <br />
-            为全国 18,000+ 酒店、70 万+ 客房提供智能化与一站式供应方案。
+            为全国 20,000+ 酒店、80 万+ 客房提供智能化与一站式供应方案。
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
