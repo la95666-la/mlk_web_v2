@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { mainNav, topLinks, outLinks } from "@/data/nav";
 import { ArrowDownIcon, MenuIcon } from "@/components/icons";
@@ -17,6 +17,8 @@ interface HeaderProps {
 export function Header({ lightHero = false }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   // Treat the header as "on a dark hero" only when explicitly told the hero is dark
   // AND the user hasn't scrolled past the hero yet.
   const atTop = !lightHero && !scrolled;
@@ -28,8 +30,32 @@ export function Header({ lightHero = false }: HeaderProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
     <header
+      ref={headerRef}
       className={cn(
         "fixed top-0 inset-x-0 z-[99] transition-[background-color,border-color] duration-300 ease-out",
         "h-[72px] lg:h-[128px]",
@@ -39,21 +65,6 @@ export function Header({ lightHero = false }: HeaderProps) {
       )}
       onMouseLeave={() => setHoveredIdx(null)}
     >
-      {/* Top utility row — desktop only */}
-      <div className="hidden lg:flex absolute top-4 right-20 items-center gap-2 text-[14px] text-[var(--gr-700)]">
-        {topLinks.map((l, i) => (
-          <span key={l.href} className="flex items-center gap-2">
-            {i > 0 && <span className="text-[var(--gr-300)]">·</span>}
-            <Link
-              href={l.href}
-              className="hover:text-[var(--gr-900)] transition-colors"
-            >
-              {l.label}
-            </Link>
-          </span>
-        ))}
-      </div>
-
       <div className="h-full flex items-center lg:items-start lg:pt-[36px] px-5 lg:px-[clamp(20px,calc(20px+(100vw-1240px)*0.1363636364),80px)]">
         <h1 className="flex items-center">
           <Link href="/" title="米林客首页" className="flex">
@@ -116,43 +127,62 @@ export function Header({ lightHero = false }: HeaderProps) {
         {/* Utils — desktop */}
         <div
           className={cn(
-            "hidden lg:flex items-center gap-6 text-[14px] transition-colors",
+            "hidden lg:flex relative items-center justify-end transition-colors",
             atTop ? "text-white/90" : "text-[var(--gr-700)]"
           )}
         >
-          <div className="flex items-center gap-3">
-            {outLinks.map((l, i) => (
-              <span key={l.href} className="flex items-center gap-3">
-                {i > 0 && <span className="opacity-40">|</span>}
-                <Link
-                  href={l.href}
-                  className="hover:opacity-80 transition-opacity"
-                >
-                  {l.label}
-                </Link>
-              </span>
-            ))}
-          </div>
           <button
             type="button"
-            className="flex items-center gap-1 hover:opacity-80 transition-opacity"
-            aria-label="语言选择"
-          >
-            <span>简体中文</span>
-            <ArrowDownIcon className="w-3 h-3" />
-          </button>
-          <button
-            type="button"
+            className="inline-flex items-center justify-center hover:opacity-80 transition-opacity"
             aria-label="打开全站菜单"
+            aria-controls="site-utility-menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
           >
             <MenuIcon className="w-6 h-6" />
           </button>
+
+          <div
+            id="site-utility-menu"
+            className={cn(
+              "absolute right-0 top-full mt-5 w-[260px] bg-white text-[var(--gr-900)]",
+              "border border-[var(--gr-100)] shadow-[0_18px_48px_rgba(0,0,0,0.12)]",
+              "transition-all duration-200 ease-out",
+              menuOpen
+                ? "opacity-100 translate-y-0 visible"
+                : "opacity-0 -translate-y-2 invisible"
+            )}
+          >
+            <nav aria-label="全站快捷菜单" className="py-3">
+              {[...topLinks, ...outLinks].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="block px-5 py-3 text-[15px] font-medium hover:bg-[var(--gr-50)] transition-colors"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <button
+                type="button"
+                className="flex w-full items-center justify-between px-5 py-3 text-left text-[15px] font-medium hover:bg-[var(--gr-50)] transition-colors"
+                aria-label="语言选择"
+              >
+                <span>简体中文</span>
+                <ArrowDownIcon className="w-3.5 h-3.5" />
+              </button>
+            </nav>
+          </div>
         </div>
 
         {/* Mobile hamburger */}
         <button
           type="button"
           aria-label="打开全站菜单"
+          aria-controls="mobile-site-menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
           className={cn(
             "lg:hidden ml-auto",
             atTop ? "text-white" : "text-[var(--gr-900)]"
@@ -160,6 +190,50 @@ export function Header({ lightHero = false }: HeaderProps) {
         >
           <MenuIcon className="w-7 h-7" />
         </button>
+
+        <div
+          id="mobile-site-menu"
+          className={cn(
+            "lg:hidden absolute right-5 top-[calc(100%+8px)] w-[min(calc(100vw-40px),320px)]",
+            "bg-white text-[var(--gr-900)] border border-[var(--gr-100)]",
+            "shadow-[0_18px_48px_rgba(0,0,0,0.12)] transition-all duration-200 ease-out",
+            menuOpen
+              ? "opacity-100 translate-y-0 visible"
+              : "opacity-0 -translate-y-2 invisible"
+          )}
+        >
+          <nav aria-label="移动端全站菜单" className="py-3">
+            {mainNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="block px-5 py-3 text-[15px] font-semibold hover:bg-[var(--gr-50)] transition-colors"
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="my-2 border-t border-[var(--gr-100)]" />
+            {[...topLinks, ...outLinks].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="block px-5 py-3 text-[15px] font-medium hover:bg-[var(--gr-50)] transition-colors"
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <button
+              type="button"
+              className="flex w-full items-center justify-between px-5 py-3 text-left text-[15px] font-medium hover:bg-[var(--gr-50)] transition-colors"
+              aria-label="语言选择"
+            >
+              <span>简体中文</span>
+              <ArrowDownIcon className="w-3.5 h-3.5" />
+            </button>
+          </nav>
+        </div>
       </div>
     </header>
   );

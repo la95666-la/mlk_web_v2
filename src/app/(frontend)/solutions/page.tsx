@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
 import { ColumnSection, FullSection } from "@/components/page/ColumnSection";
 import { DefNumList, ServiceGuideStrip } from "@/components/page/blocks";
-import { ArrowRightIcon } from "@/components/icons";
 import { KnAnchor } from "@/components/page/KnAnchor";
 
 export const metadata: Metadata = {
@@ -14,18 +12,18 @@ export const metadata: Metadata = {
 };
 
 const byType = [
-  { title: "中高端商务酒店", desc: "针对差旅人群的高频入住需求，提供客控 + PMS + 电视 + 床品的一体化升级方案。", href: "/solutions/business" },
-  { title: "度假 / 文旅酒店", desc: "场景体验为核心 — 氛围照明、自然采光、卫浴升级、私享床品，配合文旅地产联动。", href: "/solutions/resort" },
-  { title: "精品民宿", desc: "为单店主提供轻量级标准包：客控 + 门锁 + 智能照明，48 小时极速发货。", href: "/solutions/boutique" },
-  { title: "连锁酒店集团", desc: "为头部集团提供统一交付标准、集中管理后台、跨城市维保 SLA，已合作阿富尔。", href: "/solutions/chain" },
-  { title: "地产配套酒店", desc: "面向文旅地产 / 商业综合体酒店项目，前置介入设计阶段，与总包协同交付。", href: "/solutions/real-estate" },
+  { title: "中高端商务酒店", desc: "针对差旅人群的高频入住需求，提供客控 + PMS + 电视 + 床品的一体化升级方案。" },
+  { title: "度假 / 文旅酒店", desc: "场景体验为核心 — 氛围照明、自然采光、卫浴升级、私享床品，配合文旅地产联动。" },
+  { title: "精品民宿", desc: "为单店主提供轻量级标准包：客控 + 门锁 + 智能照明，48 小时极速发货。" },
+  { title: "连锁酒店集团", desc: "为头部集团提供统一交付标准、集中管理后台、跨城市维保 SLA，已合作阿富尔。" },
+  { title: "地产配套酒店", desc: "面向文旅地产 / 商业综合体酒店项目，前置介入设计阶段，与总包协同交付。" },
 ];
 
 const byScene = [
-  { title: "新建酒店一站式交付", desc: "从图纸到开业的全流程方案：硬件选型 → 现场勘测 → 弱电图设计 → 进场施工 → 调试上线 → 培训交付。", href: "/solutions/new-build" },
-  { title: "存量酒店智能化改造", desc: "不停业、不拆墙的改造方案：无线 ZigBee 客控、面板更换、APP 接入，3–7 天单店上线。", href: "/solutions/retrofit" },
-  { title: "单品类升级", desc: "电视 / PMS / 床垫 / 卫浴的单点升级方案，可单独采购或组合使用。", href: "/solutions/upgrade" },
-  { title: "节能降耗专项", desc: "结合客控离店逻辑 + 智能照明 + 节能空调策略，年电费可节约 15–25%。", href: "/solutions/energy-saving" },
+  { title: "新建酒店一站式交付", desc: "从图纸到开业的全流程方案：硬件选型 → 现场勘测 → 弱电图设计 → 进场施工 → 调试上线 → 培训交付。" },
+  { title: "存量酒店智能化改造", desc: "不停业、不拆墙的改造方案：无线 ZigBee 客控、面板更换、APP 接入，3–7 天单店上线。" },
+  { title: "单品类升级", desc: "电视 / PMS / 床垫 / 卫浴的单点升级方案，可单独采购或组合使用。" },
+  { title: "节能降耗专项", desc: "结合客控离店逻辑 + 智能照明 + 节能空调策略，年电费可节约 15–25%。" },
 ];
 
 const flow = [
@@ -43,37 +41,31 @@ const anchors = [
   { id: "flow", label: "交付流程" },
 ];
 
-function SolutionRow({ title, desc, href }: { title: string; desc: string; href: string }) {
+function SolutionRow({ title, desc }: { title: string; desc: string }) {
   return (
     <li className="border-b border-[var(--gr-100)] first:border-t">
-      <Link
-        href={href}
-        className="group flex items-start justify-between gap-8 py-8 hover:text-[var(--nv-700)] transition-colors"
-      >
-        <div className="flex-1">
-          <h4
-            className="font-bold text-[var(--gr-900)] group-hover:text-[var(--nv-700)]"
-            style={{ fontSize: "var(--font-2xl)", wordBreak: "keep-all" }}
-          >
-            {title}
-            <span
-              aria-hidden
-              className="inline-block w-2 h-2 ml-1 bg-[var(--or-500)] align-top"
-            />
-          </h4>
-          <p
-            className="mt-3 text-[var(--gr-700)]"
-            style={{
-              fontSize: "var(--font-md)",
-              lineHeight: "var(--lh-md)",
-              wordBreak: "keep-all",
-            }}
-          >
-            {desc}
-          </p>
-        </div>
-        <ArrowRightIcon className="w-6 h-6 flex-shrink-0 mt-2 group-hover:translate-x-1 transition-transform" />
-      </Link>
+      <div className="py-8">
+        <h4
+          className="font-bold text-[var(--gr-900)]"
+          style={{ fontSize: "var(--font-2xl)", wordBreak: "keep-all" }}
+        >
+          {title}
+          <span
+            aria-hidden
+            className="inline-block w-2 h-2 ml-1 bg-[var(--or-500)] align-top"
+          />
+        </h4>
+        <p
+          className="mt-3 text-[var(--gr-700)]"
+          style={{
+            fontSize: "var(--font-md)",
+            lineHeight: "var(--lh-md)",
+            wordBreak: "keep-all",
+          }}
+        >
+          {desc}
+        </p>
+      </div>
     </li>
   );
 }
