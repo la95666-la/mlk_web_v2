@@ -69,13 +69,13 @@ const inHouse = [
 ];
 
 const ecosystem = [
-  { brand: "长虹", category: "酒店电视", href: "/ecosystem/changhong" },
-  { brand: "TCL", category: "酒店电视", href: "/ecosystem/tcl" },
-  { brand: "同程", category: "酒店 PMS", href: "/ecosystem/ly" },
-  { brand: "美团", category: "酒店 PMS", href: "/ecosystem/meituan" },
-  { brand: "惠达", category: "酒店卫浴", href: "/ecosystem/huida" },
-  { brand: "晚安", category: "酒店床垫", href: "/ecosystem/wanan" },
-  { brand: "心之约", category: "酒店床垫", href: "/ecosystem/xinzhiyue" },
+  { brand: "长虹", category: "酒店电视" },
+  { brand: "TCL", category: "酒店电视" },
+  { brand: "同程", category: "酒店 PMS" },
+  { brand: "美团", category: "酒店 PMS" },
+  { brand: "惠达", category: "酒店卫浴" },
+  { brand: "晚安", category: "酒店床垫" },
+  { brand: "心之约", category: "酒店床垫" },
 ];
 
 export default function ProductsPage() {
@@ -109,13 +109,10 @@ export default function ProductsPage() {
                 i === 0 ? "border-t" : ""
               }`}
             >
-              <Link
-                href={e.href}
-                className="group flex items-center justify-between py-8 hover:text-[var(--nv-700)] transition-colors"
-              >
+              <div className="flex items-center justify-between py-8">
                 <div className="flex items-baseline gap-6">
                   <span
-                    className="font-extrabold text-[var(--gr-900)] group-hover:text-[var(--nv-700)]"
+                    className="font-extrabold text-[var(--gr-900)]"
                     style={{ fontSize: "var(--font-4xl)" }}
                   >
                     {e.brand}
@@ -135,9 +132,8 @@ export default function ProductsPage() {
                   >
                     {e.category}
                   </span>
-                  <ArrowRightIcon className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>
