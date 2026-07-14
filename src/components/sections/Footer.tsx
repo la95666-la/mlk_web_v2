@@ -123,7 +123,7 @@ export function Footer() {
           </div>
           <div className="text-[14px] leading-[1.6] text-[var(--gr-500)]">
             <p className="font-semibold text-white/80">深圳米林客智能科技有限公司</p>
-            <address className="not-italic mt-1">
+            <address className="mt-1 break-all not-italic">
               深圳市龙岗区坂田街道大发埔社区大发路27号龙璧工业区2栋七层
             </address>
             <p className="mt-1">

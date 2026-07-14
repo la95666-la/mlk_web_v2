@@ -3,70 +3,14 @@ import Link from "next/link";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHeroLite } from "@/components/page/PageHeroLite";
 import { ColumnSection, FullSection } from "@/components/page/ColumnSection";
-import { PillarList, ServiceGuideStrip } from "@/components/page/blocks";
+import { ServiceGuideStrip } from "@/components/page/blocks";
+import { ProductCatalog } from "@/components/products/ProductCatalog";
 import { ArrowRightIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "产品与生态 · 米林客 Millink",
   description: "米林客自研客控硬件 + 战略合作生态，构建酒店全品类供应链。",
 };
-
-const inHouse = [
-  {
-    tit: "Room Control",
-    sub: "智能客控系统",
-    items: [
-      "灯光 / 空调 / 窗帘统一控制",
-      "面板 + 语音 + APP 多种交互",
-      "ZigBee 无线方案，无需重新布线",
-    ],
-  },
-  {
-    tit: "Smart Lock",
-    sub: "智能门锁",
-    items: [
-      "蓝牙 / NFC / 二维码多模式开门",
-      "PMS 直连，房卡自动下发",
-      "防猫眼 / 防小黑盒安全设计",
-    ],
-  },
-  {
-    tit: "Door Sign",
-    sub: "智能门牌 / 电子门牌",
-    items: [
-      "墨水屏低功耗",
-      "远程内容下发",
-      "请勿打扰 / 整理房间联动",
-    ],
-  },
-  {
-    tit: "Lighting",
-    sub: "智能照明",
-    items: [
-      "全屋调光调色",
-      "场景预设：商务 / 休闲 / 影音",
-      "节能离店自动关闭",
-    ],
-  },
-  {
-    tit: "Curtain & Env",
-    sub: "智能窗帘 / 环境控制",
-    items: [
-      "电动窗帘联动场景",
-      "PM2.5 / CO2 监测",
-      "新风系统智能联动",
-    ],
-  },
-  {
-    tit: "Voice Hub",
-    sub: "智能语音中控",
-    items: [
-      "免唤醒离线方案，保护隐私",
-      "中英文识别，方言适配",
-      "本地化部署，无云端依赖",
-    ],
-  },
-];
 
 const ecosystem = [
   { brand: "长虹", category: "酒店电视" },
@@ -87,12 +31,12 @@ export default function ProductsPage() {
       />
 
       <ColumnSection
-        eyebrow="MILLINK ORIGINAL"
-        title="米林客自研产品"
-        description="拥有 30+ 项专利与 14+ 项软件著作权 — 从硬件设计、嵌入式开发到云平台的完整自研能力。"
+        eyebrow="MILLINK PRODUCT CENTER"
+        title="酒店智能产品"
+        description="覆盖智能面板、照明、门锁、门显、语音交互、无人配送与自助入住等酒店核心场景。当前展示 29 款已确认产品。"
         tone="white"
       >
-        <PillarList items={inHouse} />
+        <ProductCatalog />
       </ColumnSection>
 
       <ColumnSection
